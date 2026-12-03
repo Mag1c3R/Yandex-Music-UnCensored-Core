@@ -1,0 +1,23 @@
+name: Check
+
+# Every target in targets.json must point at existing files, and a fresh copy must pass its own check.
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy into empty repositories and verify
+        run: |
+          for t in $(node -e "console.log(Object.keys(require('./targets.json').targets).join(' '))"); do
+            d="$RUNNER_TEMP/$t"; mkdir -p "$d"
+            node tools/sync.mjs apply "$t" "$d" > /dev/null
+            node tools/sync.mjs check "$t" "$d"
+            [ "$(cat "$d/core.lock")" = "$GITHUB_SHA" ] || { echo "::error::core.lock mismatch for $t"; exit 1; }
+          done
+      - name: JavaScript syntax
+        run: for f in $(find payload -name '*.js' -o -name '*.cjs'); do node --check "$f" || exit 1; done

@@ -1,0 +1,40 @@
+{
+  "targets": {
+    "macos": {
+      "description": "Yandex-Music-UnCensored-macOS: the whole desktop mod (payload/)",
+      "map": [{ "from": "payload", "to": "payload", "mode": "mirror" }]
+    },
+    "windows": {
+      "description": "Yandex-Music-UnCensored-Windows: the whole desktop mod (payload/)",
+      "map": [{ "from": "payload", "to": "payload", "mode": "mirror" }]
+    },
+    "android": {
+      "description": "Yandex-Music-UnCensored-Android: page sources and the catalogue service (mod/); the touch shell stays Android's own",
+      "map": [
+        { "from": "payload/renderer/source", "to": "mod/renderer/source", "mode": "mirror" },
+        { "from": "payload/service", "to": "mod/service", "mode": "mirror", "exclude": ["updater.cjs", "package.json"] }
+      ]
+    },
+    "extension": {
+      "description": "Yandex-Music-UnCensored-Extension: Atmosphere, visualisers and the catalogue core (extension/); popup, search window and updater stay the extension's own",
+      "map": [
+        {
+          "from": "payload/renderer/source",
+          "to": "extension",
+          "mode": "files",
+          "files": [
+            "core.js",
+            "audio-router.js",
+            "stage-visual.js",
+            "native-visual.css",
+            "native-visual.js",
+            "theme.css",
+            "theme.js",
+            "wave-decoration.css",
+            "wave-decoration.js"
+          ]
+        }
+      ]
+    }
+  }
+}
