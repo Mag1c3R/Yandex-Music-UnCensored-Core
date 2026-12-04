@@ -60,6 +60,20 @@
           ]
         }
       ]
+    },
+    "client": {
+      "description": "YaMUC: the catalogue service (mod/service) inside the native Android client",
+      "map": [
+        {
+          "from": "payload/service",
+          "to": "mod/service",
+          "mode": "mirror",
+          "exclude": [
+            "updater.cjs",
+            "package.json"
+          ]
+        }
+      ]
     }
   }
 }

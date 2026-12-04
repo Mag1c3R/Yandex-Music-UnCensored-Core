@@ -7,6 +7,7 @@
 | [macOS](https://github.com/Mag1c3R/Yandex-Music-UnCensored-macOS) | весь десктопный мод (`payload/`) |
 | [Windows](https://github.com/Mag1c3R/Yandex-Music-UnCensored-Windows) | весь десктопный мод (`payload/`) |
 | [Android](https://github.com/Mag1c3R/Yandex-Music-UnCensored-Android) | исходники страницы и сервис каталога (`mod/renderer/source`, `mod/service`); сенсорная оболочка — своя |
+| [YaMUC](https://github.com/Mag1c3R/YaMUC) | сервис каталога (`mod/service`); клиент на Kotlin — свой |
 | [Расширение](https://github.com/Mag1c3R/Yandex-Music-UnCensored-Extension) | Атмосфера, визуализации и ядро каталога; окно, поиск и обновление — свои |
 
 Кто что получает, описано в [`targets.json`](targets.json).
