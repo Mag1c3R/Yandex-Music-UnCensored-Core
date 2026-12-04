@@ -2,17 +2,41 @@
   "targets": {
     "macos": {
       "description": "Yandex-Music-UnCensored-macOS: the whole desktop mod (payload/)",
-      "map": [{ "from": "payload", "to": "payload", "mode": "mirror" }]
+      "map": [
+        {
+          "from": "payload",
+          "to": "payload",
+          "mode": "mirror"
+        }
+      ]
     },
     "windows": {
       "description": "Yandex-Music-UnCensored-Windows: the whole desktop mod (payload/)",
-      "map": [{ "from": "payload", "to": "payload", "mode": "mirror" }]
+      "map": [
+        {
+          "from": "payload",
+          "to": "payload",
+          "mode": "mirror"
+        }
+      ]
     },
     "android": {
       "description": "Yandex-Music-UnCensored-Android: page sources and the catalogue service (mod/); the touch shell stays Android's own",
       "map": [
-        { "from": "payload/renderer/source", "to": "mod/renderer/source", "mode": "mirror" },
-        { "from": "payload/service", "to": "mod/service", "mode": "mirror", "exclude": ["updater.cjs", "package.json"] }
+        {
+          "from": "payload/renderer/source",
+          "to": "mod/renderer/source",
+          "mode": "mirror"
+        },
+        {
+          "from": "payload/service",
+          "to": "mod/service",
+          "mode": "mirror",
+          "exclude": [
+            "updater.cjs",
+            "package.json"
+          ]
+        }
       ]
     },
     "extension": {
@@ -24,6 +48,7 @@
           "mode": "files",
           "files": [
             "core.js",
+            "restore.js",
             "audio-router.js",
             "stage-visual.js",
             "native-visual.css",
